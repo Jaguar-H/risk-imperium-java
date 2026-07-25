@@ -1,0 +1,228 @@
+:root {
+  --secondary-font: "MedievalSharp", serif;
+  --color-accent: #ff4c4c;
+  --color-accent-hover: #ff1a1a;
+  --color-start: #10b981;
+  --color-start-hover: #059669;
+  --text-inverse: #ffffff;
+  --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 100vw;
+  height: 100vh;
+  background-color: ghostwhite;
+  overflow: hidden;
+}
+
+.heading {
+  height: 10%;
+  background-color: rgb(251, 61, 61);
+  font-size: 5em;
+  text-align: center;
+}
+
+main {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+}
+
+#players-container {
+  width: 50%;
+  height: 80%;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  align-items: center;
+  justify-items: center;
+  padding: 0 5em;
+}
+
+#lobby-details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1em;
+  font-size: 40px;
+}
+
+#nav-container {
+  display: flex;
+  flex-direction: row;
+  width: 300px;
+  gap: 1em;
+}
+
+#leave-button,
+#start-btn {
+  flex: 1;
+  border: none;
+  padding: 12px 0;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 1.3rem;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+  color: var(--text-inverse);
+  animation: pulse 2s infinite;
+  box-shadow: var(--shadow-soft);
+}
+
+#start-btn {
+  background-color: var(--color-start);
+}
+
+#leave-button {
+  background-color: var(--color-accent);
+}
+
+#leave-button:hover {
+  background-color: var(--color-accent-hover);
+  box-shadow: var(--shadow-strong);
+  transform: scale(1.08);
+}
+
+#start-btn:hover {
+  background-color: var(--color-start-hover);
+  box-shadow: var(--shadow-strong);
+  transform: scale(1.08);
+}
+
+#message {
+  width: 100%;
+  font-size: 28px;
+  color: rgb(76, 72, 72);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#waiting {
+  width: 50%;
+  text-align: end;
+}
+
+#dots {
+  width: 30%;
+}
+
+#room-id-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 1em;
+  font-size: 32px;
+}
+
+#dots::after {
+  content: "";
+  animation: dots 1s infinite;
+}
+
+.player-profile {
+  width: 5em;
+  height: 5em;
+
+  border-radius: 50%;
+}
+
+.player-container {
+  width: 70%;
+  height: 60%;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5em;
+
+  border: 1px solid rgba(15, 23, 42, 0.14);
+
+  box-shadow:
+    0 10px 25px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+
+  transition: all 0.25s ease;
+  position: relative;
+}
+
+#player-1:not(.empty) {
+  background: linear-gradient(135deg, #ffe4e6, #fda4af);
+}
+
+#player-2:not(.empty) {
+  background: linear-gradient(135deg, #dbeafe, #93c5fd);
+}
+
+#player-3:not(.empty) {
+  background: linear-gradient(135deg, #fef3c7, #fcd34d);
+}
+
+#player-4:not(.empty) {
+  background: linear-gradient(135deg, #cffafe, #67e8f9);
+}
+
+#player-5:not(.empty) {
+  background: linear-gradient(135deg, #fce7f3, #f9a8d4);
+}
+
+#player-6:not(.empty) {
+  background: linear-gradient(135deg, #ffedd5, #fdba74);
+}
+
+.player-container.empty {
+  background: linear-gradient(135deg, #d8dadede, #bbc1ccde);
+
+  border: 1px solid rgba(15, 23, 42, 0.07);
+
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+.player-avatar {
+  height: 5em;
+  width: 5em;
+  border-radius: 50%;
+}
+
+.player-container.empty .player-avatar {
+  background: linear-gradient(120deg, #adb1b9 25%, #878fa0 50%, #adb0b7 75%);
+  background-size: 200% 100%;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  animation: shimmerMove 1.6s infinite linear;
+}
+
+.player-container.empty .player-name-container {
+  height: 12px;
+  width: 60%;
+  border-radius: 6px;
+
+  background: linear-gradient(120deg, #adb1b9 25%, #878fa0 50%, #adb0b7 75%);
+  background-size: 200% 100%;
+  animation: shimmerMove 1.6s infinite linear;
+}
+
+.player-container:not(.empty):hover {
+  transform: scale(1.02);
+}
+
+.player-container:not(.empty) .player-name-container {
+  font-size: 28px;
+  font-family: var(--secondary-font);
+  font-weight: 400;
+  line-height: 1.3;
+}
