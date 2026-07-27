@@ -78,6 +78,7 @@ const updateRoom = () => {
 };
 
 const updatePlayers = (players, lobbyId) => {
+  console.log(lobbyId)
   displayRoomId(lobbyId);
   updateRoom();
   players.forEach(renderPlayerCard);
@@ -93,9 +94,10 @@ const removeStartButton = () => {
 const updateLobby = async (id) => {
   const response = await fetch("/api/lobbies/");
   console.log(response);
-  const { playerDetails, lobbyState, isHost, data } = await response.json();
+  const { playerDetails, lobbyState, isHost, lobbyId } = await response.json();
   if (response.status === 200) {
-    updatePlayers(playerDetails, data.id);
+    console.log("in data ", { playerDetails, lobbyState, isHost, lobbyId })
+    updatePlayers(playerDetails, lobbyId);
   }
 
   if (
@@ -114,10 +116,9 @@ const updateLobby = async (id) => {
 };
 
 const leaveLobby = async (_event) => {
-  const response = await fetch("/leave-lobby", { method: "post" });
-  const { action, data } = await response.json();
-  if (action === "LEAVE" && data.success) {
-    return (globalThis.location = "/");
+  const response = await fetch("/api/lobbies/leave", { method: "post" });
+  if (response.redirected) {
+     globalThis.location = response.url;
   }
 };
 

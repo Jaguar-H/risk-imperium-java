@@ -36,9 +36,9 @@ public class LobbyController {
     @PostMapping("/")
     public ResponseEntity<?> createRoom(@RequestBody CreateRoomDto createLobbyDto, HttpServletRequest request) {
         RoomType roomType = createLobbyDto.type();
-        String lobbyId = lobbyService.create(roomType);
+        String lobbyId = lobbyService.joinOrCreateLobby(roomType);
         String playerId = authService.getPlayerId(request);
-        Player player = playerService.create(playerId,true);
+        Player player = playerService.create(playerId, roomType.equals(RoomType.PUBLIC));
 
         try {
             lobbyService.add(lobbyId, player);
@@ -75,5 +75,20 @@ public class LobbyController {
         User user = users.get(playerId);
         String lobbyId = user.getLobbyId();
         return lobbyService.getData(lobbyId, playerId);
+    }
+
+    @PostMapping("/leave")
+    public ResponseEntity<?> leaveLobby(HttpServletRequest request) {
+        String playerId = authService.getPlayerId(request);
+        User user = users.get(playerId);
+        String lobbyId = user.getLobbyId();
+        boolean removed = lobbyService.remove(lobbyId, playerId);
+        if(removed) {
+            user.setLobbyId(null);
+            URI home = URI.create("/");
+            return ResponseEntity.status(302).location(home).build();
+        }
+        ErrorResponse error = new ErrorResponse("Something went wrong");
+        return ResponseEntity.status(501).body(error);
     }
 }

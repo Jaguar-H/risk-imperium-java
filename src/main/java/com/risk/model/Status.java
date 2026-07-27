@@ -3,5 +3,5 @@ package com.risk.model;
 public enum Status {
     WAITING,
     READY,
-    IN_GAME
+    DELETED, IN_GAME
 }

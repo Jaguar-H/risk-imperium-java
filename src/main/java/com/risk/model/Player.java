@@ -8,7 +8,7 @@ import lombok.Getter;
 public final class Player {
     private final String id;
     private final String username;
-    private final Boolean isHost;
+    private Boolean isHost;
     private final Avatar avatar;
 
     private final boolean hasLeft = false;
@@ -22,5 +22,9 @@ public final class Player {
 
     public PlayerDetail details() {
         return new PlayerDetail(username, id, avatar, isHost);
+    }
+
+    public void assignHost() {
+        isHost = true;
     }
 }

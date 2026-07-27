@@ -29,7 +29,10 @@ public class LobbyInterceptor implements HandlerInterceptor {
         String playerId = authService.getPlayerId(request);
         User user = users.get(playerId);
         String lobbyId = user.getLobbyId();
-        if(lobbyId == null) return  false;
+        if(lobbyId == null) {
+            response.sendRedirect("/");
+            return false;
+        }
         Lobby lobby = lobbies.get(lobbyId);
         return lobby != null && lobby.playerExists(playerId);
     }
