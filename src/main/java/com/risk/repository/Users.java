@@ -1,5 +1,6 @@
-package com.risk.model;
+package com.risk.repository;
 
+import com.risk.model.User;
 import org.springframework.stereotype.Component;
 
 import java.util.HashMap;

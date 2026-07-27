@@ -28,7 +28,7 @@
       </header>
 
       <div id="join-room" class="disable-join">
-        <form action="/join-room" method="post" id="join-form">
+        <form action="/api/lobbies/" method="post" id="join-form">
           <label for="roomId-text" id="room-title">Room-Id : </label>
           <input type="text" name="roomId" id="roomId-text" required autofocus><br>
           <div id="joinBtn-container">
@@ -38,14 +38,12 @@
       </div>
 
       <div id="actions-panel">
-        <form method="post" action="/quick-play" id="quick-play-actions">
-          <button type="submit" id="quick-play-btn">Quick play</button>
-        </form>
+        <div id="quick-play-actions">
+          <button type="button" id="quick-play-btn">Quick play</button>
+        </div>
 
         <div id="room-actions">
-          <form action="/create-room" method="post">
-            <button id="create-room-btn">Create Room</button>
-          </form>
+          <button type="button" id="create-room-btn">Create Room</button>
 
           <button id="join-room-btn">Join Room</button>
         </div>

@@ -1,8 +1,32 @@
-import { sendPostRequest } from "./server_calls.js";
+import { createRoom, joinLobby } from "./server_calls.js";
 
 const joinRoomBtn = document.querySelector("#join-room-btn");
 const actionsPanel = document.querySelector("#actions-panel");
 const joinForm = document.querySelector("#join-room");
+const quickPlayBtn = document.querySelector("#quick-play-btn");
+const createRoomBtn = document.querySelector("#create-room-btn");
+
+quickPlayBtn.addEventListener("click", async () => {
+  const res = await createRoom("PUBLIC");
+
+  if (res.ok) {
+    globalThis.location = res.url;
+    return;
+  }
+
+  invalidRoomIdNotification("Could not start quick play..");
+});
+
+createRoomBtn.addEventListener("click", async () => {
+  const res = await createRoom("PRIVATE");
+
+  if (res.ok) {
+    globalThis.location = res.url;
+    return;
+  }
+
+  invalidRoomIdNotification("Could not create room..");
+});
 
 joinRoomBtn.addEventListener("click", () => {
   actionsPanel.classList.add("disable-join");
@@ -18,10 +42,10 @@ form.addEventListener("submit", async (event) => {
   const formData = new FormData(form);
   const roomId = formData.get("roomId");
 
-  const response = await sendPostRequest("/join-room", { roomId });
+  const res = await joinLobby(roomId);
 
-  if (response.success) {
-    globalThis.location = "/lobby.html";
+  if (res.ok) {
+    globalThis.location = res.url;
     return;
   }
 

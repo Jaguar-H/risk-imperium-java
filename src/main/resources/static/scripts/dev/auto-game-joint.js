@@ -1,7 +1,7 @@
 import { delay } from "../utilities.js";
 
 const handleLobby = async () => {
-  const response = await fetch("/get-lobby-data");
+  const response = await fetch("/api/lobbies/");
 
   const data = await response.json();
 

@@ -102,10 +102,17 @@ export const getMoveInData = async () => {
   return await sendPostRequest(APIs.USER_ACTIONS, reqData);
 };
 
-export const createRoom = async () => {
-  const res = await fetch("/create-room");
-  return await res.json();
-};
+export const createRoom = async (type) =>
+  fetch("/api/lobbies/", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ type }),
+  });
+
+export const joinLobby = async (lobbyId) =>
+  fetch(`/api/lobbies/${lobbyId}/join`, {
+    method: "POST",
+  });
 
 export const leaveGame = async () => {
   const res = await fetch("/leave-game", { method: "POST" });
