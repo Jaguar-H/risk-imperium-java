@@ -92,6 +92,7 @@ const removeStartButton = () => {
 
 const updateLobby = async (id) => {
   const response = await fetch("/api/lobbies/");
+  console.log(response);
   const { playerDetails, lobbyState, isHost, data } = await response.json();
   if (response.status === 200) {
     updatePlayers(playerDetails, data.id);

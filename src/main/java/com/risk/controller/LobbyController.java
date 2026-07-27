@@ -70,12 +70,10 @@ public class LobbyController {
     }
 
     @GetMapping("/")
-    public ResponseEntity<LobbyDataDto> getLobbyData(HttpServletRequest request) {
+    public LobbyDataDto getLobbyData(HttpServletRequest request) {
         String playerId = authService.getPlayerId(request);
         User user = users.get(playerId);
         String lobbyId = user.getLobbyId();
-        LobbyDataDto data = lobbyService.getData(lobbyId, playerId);
-        return  ResponseEntity.ok(data);
-
+        return lobbyService.getData(lobbyId, playerId);
     }
 }

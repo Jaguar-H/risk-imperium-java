@@ -26,7 +26,7 @@ public class Lobby {
 
     public boolean playerExists(String playerId) {
         for (Player player : players) {
-            if(player.getId() == playerId) return true;
+            if(player.getId().equals(playerId)) return true;
         }
         return false;
     }
