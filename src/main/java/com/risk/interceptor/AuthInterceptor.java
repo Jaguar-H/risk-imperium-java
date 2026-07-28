@@ -21,7 +21,6 @@ public class AuthInterceptor implements HandlerInterceptor {
             response.sendRedirect("/login.html");
             return false;
         }
-
         return true;
     }
 }

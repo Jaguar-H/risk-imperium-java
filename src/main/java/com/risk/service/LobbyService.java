@@ -61,4 +61,9 @@ public class LobbyService {
         }
         return null;
     }
+
+    public boolean isActiveLobby(String lobbyId) {
+
+        return  lobbies.containsKey(lobbyId);
+    }
 }
