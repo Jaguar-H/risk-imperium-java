@@ -27,7 +27,9 @@ public class WebConfig implements WebMvcConfigurer {
     public void addInterceptors(InterceptorRegistry registry) {
         registry.addInterceptor(authInterceptor).excludePathPatterns("/login.html", "/api/auth/login", "/assets/**", "/styles/**", "/scripts/**");
         registry.addInterceptor(redirector).addPathPatterns("/login.html","/", "/lobby.html", "/game.html");
-        registry.addInterceptor(lobbyInterceptor).addPathPatterns( "/api/lobbies/", "/api/lobbies/leave", "/api/lobbies/start").includeHttpMethods(HttpMethod.GET);
+//        registry.addInterceptor(lobbyInterceptor).addPathPatterns( "/api/lobbies/", "/api/lobbies/leave", "/api/lobbies/start").includeHttpMethods(HttpMethod.GET);
+        registry.addInterceptor(lobbyInterceptor).addPathPatterns("/api/lobbies/").includeHttpMethods(HttpMethod.GET);
+        registry.addInterceptor(lobbyInterceptor).addPathPatterns("/api/lobbies/leave").includeHttpMethods(HttpMethod.POST);
         registry.addInterceptor(gameInterceptor).addPathPatterns("/api/game/**");
     }
 }

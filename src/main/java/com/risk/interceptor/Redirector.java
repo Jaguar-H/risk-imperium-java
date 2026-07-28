@@ -22,7 +22,7 @@ public class Redirector implements HandlerInterceptor {
         this.users = users;
     }
 
-    private String resolveHome(User user) {
+    private String resolveLocation(User user) {
         if(user == null) return "/login.html";
         String lobbyId = user.getLobbyId();
         if(lobbyId != null && lobbyService.isActiveLobby(lobbyId)) return "/lobby.html";
@@ -33,9 +33,9 @@ public class Redirector implements HandlerInterceptor {
         String playerId = authService.getPlayerId(request);
         String path = request.getRequestURI();
         User user = users.get(playerId);
-        String home = resolveHome(user);
-        if(path.equals(home)) return true;
-        response.sendRedirect(home);
+        String destination = resolveLocation(user);
+        if(path.equals(destination)) return true;
+        response.sendRedirect(destination);
         return false;
     }
 
